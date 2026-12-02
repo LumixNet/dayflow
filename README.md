@@ -1,75 +1,58 @@
-# React + TypeScript + Vite
+# DayFlow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+DayFlow — адаптивное одностраничное приложение для управления повседневными задачами. Интерфейс выполнен в светло-сиреневой цветовой гамме по предоставленному макету.
 
-Currently, two official plugins are available:
+## Возможности
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- добавление задач кнопкой или клавишей Enter;
+- переключение статуса задачи в обе стороны;
+- удаление задач;
+- фильтрация всех, активных и выполненных задач;
+- автоматические счётчики и индикатор прогресса;
+- календарь с переключением месяцев и выделением текущего дня;
+- блок задач на сегодня;
+- информативные пустые состояния;
+- сохранение задач и их статусов в `localStorage`;
+- адаптивная раскладка для компьютеров, планшетов и смартфонов;
+- управление интерактивными элементами с клавиатуры.
 
-## React Compiler
+Демонстрационные задачи создаются только при первом посещении. После первой загрузки в `localStorage` сохраняется актуальный список, включая пустой, поэтому удалённые задачи не появляются снова после обновления страницы.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Технологии
 
-## Expanding the ESLint configuration
+- React 19;
+- TypeScript;
+- Vite;
+- CSS;
+- Web Storage API (`localStorage`);
+- ESLint.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Проект не использует Redux, Context API, серверную часть, внешнюю базу данных и дополнительные UI-библиотеки.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Установка и запуск
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+После запуска Vite выведет локальный адрес приложения в терминале.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Проверки
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run lint
+npm run build
 ```
+
+Собранные файлы создаются в каталоге `dist`. Параметр `base: './'` в `vite.config.ts` делает пути к ресурсам совместимыми с размещением проекта в подпапке GitHub Pages.
+
+## Публикация на GitHub Pages
+
+1. Выполнить `npm run build`.
+2. Опубликовать содержимое каталога `dist` через выбранный GitHub Pages workflow или ветку `gh-pages`.
+3. В настройках репозитория включить GitHub Pages для соответствующего источника.
+
+## Использованные AI-инструменты
+
+- Результат AI-разработки проверен с помощью ESLint, production-сборки и ручного функционального тестирования. Подтверждена корректная работа всех обязательных и дополнительных функций приложения, включая сохранение данных после обновления страницы и адаптивность интерфейса.
