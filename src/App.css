@@ -423,9 +423,10 @@
   gap: 12px;
   min-height: 54px;
   padding: 8px 10px 8px 13px;
-  border: 1px solid #eee9f4;
+  border: 1px solid #d7c6ee;
   border-radius: 12px;
-  background: #fff;
+  background: linear-gradient(110deg, #f0e7ff, #ffffff);
+  box-shadow: 0 4px 8px rgba(80, 50, 130, 0.18);
   transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 
@@ -471,14 +472,14 @@
   height: 15px;
 }
 
-.task-check input:checked + .check-control {
+.task-check input:checked+.check-control {
   border-color: #7d58dc;
   color: #fff;
   background: linear-gradient(145deg, #9878e8, #724bd3);
   box-shadow: 0 5px 12px rgba(113, 73, 208, 0.22);
 }
 
-.task-check input:focus-visible + .check-control {
+.task-check input:focus-visible+.check-control {
   outline: 3px solid rgba(121, 82, 220, 0.2);
   outline-offset: 2px;
 }
@@ -975,6 +976,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
